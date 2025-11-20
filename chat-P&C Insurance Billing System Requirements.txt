@@ -1,0 +1,1010 @@
+### USER
+Create the set of requirements for a P&C insurance billing system.
+
+### ASSISTANT
+Certainly. Below is a comprehensive set of requirements for a **Property & Casualty (P&C) Insurance Billing System**, designed to support core operational, compliance, and customer service needs in a modern insurance environment. These requirements are organized by category for clarity and scalability.
+
+---
+
+# **Property & Casualty (P&C) Insurance Billing System – Requirements Specification**
+
+**Version:** 1.0  
+**Date:** November 20, 2025  
+**System Owner:** Insurance Finance & Operations Department  
+**Target Users:** Billing Agents, Underwriters, Customer Service Representatives, Accountants, Compliance Officers, Policyholders (via Portal)
+
+---
+
+## **1. Functional Requirements**
+
+### **1.1 Policy Billing & Premium Calculation**
+- **FR1.1.1** Automatically calculate premiums based on policy terms, coverage limits, deductibles, location, driver/vehicle/property risk factors, and rating algorithms.
+- **FR1.1.2** Support multiple billing frequencies: annual, semi-annual, quarterly, monthly, and monthly installments with finance charges.
+- **FR1.1.3** Apply discounts (e.g., multi-policy, claims-free, safe driver, home security) and surcharges (e.g., DUI, high-risk ZIP code) dynamically.
+- **FR1.1.4** Handle pro-rata adjustments for mid-term policy changes (e.g., adding/removing vehicles, coverage upgrades, cancellations).
+- **FR1.1.5** Support complex billing scenarios: lapsed policies reinstated with back premiums, cancellations with earned/unearned premium calculations per state regulations.
+
+### **1.2 Invoice Generation & Delivery**
+- **FR1.2.1** Generate and send electronic invoices (PDF/HTML) via email and/or policyholder portal upon billing cycle.
+- **FR1.2.2** Print and mail paper invoices upon request or for customers without digital access.
+- **FR1.2.3** Include detailed line items: coverage type, premium amount, taxes, fees, discounts, and payment due date.
+- **FR1.2.4** Allow customization of invoice templates per agent, agency, or customer segment.
+
+### **1.3 Payment Processing**
+- **FR1.3.1** Accept multiple payment methods: ACH, credit/debit cards, e-checks, wire transfers, and third-party payment platforms (e.g., PayPal, Apple Pay).
+- **FR1.3.2** Schedule recurring payments (auto-pay) with customer consent and secure tokenization of payment details.
+- **FR1.3.3** Process partial payments and payment plans with defined terms and late fee calculations.
+- **FR1.3.4** Automatically reconcile payments against invoices using unique transaction IDs and policy numbers.
+- **FR1.3.5** Support payment retries for failed transactions (e.g., insufficient funds) with configurable retry logic and customer notifications.
+
+### **1.4 Late Payments & Collections**
+- **FR1.4.1** Automatically flag overdue invoices based on grace period rules (e.g., 10–30 days).
+- **FR1.4.2** Apply late fees in compliance with state insurance regulations and policy terms.
+- **FR1.4.3** Trigger automated dunning sequences: email → SMS → phone call → final notice.
+- **FR1.4.4** Integrate with third-party collections agencies with audit trails and data sharing controls.
+- **FR1.4.5** Automatically cancel or non-renew policies after defined delinquency thresholds (e.g., 60+ days past due), with regulatory notice requirements.
+
+### **1.5 Refunds & Adjustments**
+- **FR1.5.1** Process refunds for cancellations, overpayments, or underwriting adjustments.
+- **FR1.5.2** Support manual and automated adjustment requests with audit trail (who, when, why).
+- **FR1.5.3** Calculate and apply unearned premium refunds using actuarial methods (e.g., pro-rata or short-rate).
+- **FR1.5.4** Issue refunds via original payment method or check, with tracking and customer notification.
+
+### **1.6 Reporting & Analytics**
+- **FR1.6.1** Generate real-time dashboards for: accounts receivable (AR), aging reports, collection rates, payment method performance, and delinquency trends.
+- **FR1.6.2** Produce regulatory reports: state-specific premium tax filings, premium volume reports, and loss ratio reconciliations.
+- **FR1.6.3** Export data in standard formats (CSV, XML, EDI) for integration with ERP, accounting, and actuarial systems.
+- **FR1.6.4** Enable drill-down from summary reports to individual policy and transaction level.
+
+### **1.7 Policyholder Portal**
+- **FR1.7.1** Allow policyholders to view current and historical invoices, payment history, and outstanding balances.
+- **FR1.7.2** Enable online payment submission and scheduling.
+- **FR1.7.3** Provide downloadable statements and tax forms (e.g., 1099 for agents or business policies).
+- **FR1.7.4** Allow self-service updates to payment method and contact information (with authentication).
+
+### **1.8 Agent & Agency Billing**
+- **FR1.8.1** Support agency billing models: direct bill (insurer bills customer), agency bill (agency collects and remits), and commission-based billing.
+- **FR1.8.2** Calculate and track agent commissions based on premium volume and contract terms.
+- **FR1.8.3** Generate commission statements and payment requests for agency partners.
+- **FR1.8.4** Allow agencies to view their portfolio’s billing status and payment collection reports.
+
+---
+
+## **2. Non-Functional Requirements**
+
+### **2.1 Security & Compliance**
+- **NFR2.1.1** Comply with PCI-DSS for payment card data handling and storage.
+- **NFR2.1.2** Adhere to GDPR, CCPA, and other applicable data privacy regulations for policyholder data.
+- **NFR2.1.3** Implement role-based access control (RBAC) with audit logging for all billing actions.
+- **NFR2.1.4** Encrypt data at rest and in transit using TLS 1.3+ and AES-256 standards.
+- **NFR2.1.5** Maintain compliance with state insurance billing regulations (e.g., NIPR, DOI requirements for notices, grace periods, and cancellations).
+
+### **2.2 Performance & Scalability**
+- **NFR2.2.1** Process 10,000+ billing transactions per hour during peak periods.
+- **NFR2.2.2** Generate 50,000+ invoices within 4 hours of billing cycle initiation.
+- **NFR2.2.3** Support 500+ concurrent users (internal and portal) with <2s response time for critical functions.
+
+### **2.3 Reliability & Availability**
+- **NFR2.3.1** Achieve 99.9% system uptime (excluding scheduled maintenance).
+- **NFR2.3.2** Implement automated failover and disaster recovery with RTO < 4 hours and RPO < 15 minutes.
+- **NFR2.3.3** Maintain data integrity during system outages with transaction queuing and reconciliation mechanisms.
+
+### **2.4 Integration**
+- **NFR2.4.1** Integrate with core policy administration system (PAS) via API (REST/SOAP) for real-time policy and rating data.
+- **NFR2.4.2** Integrate with general ledger (GL) and accounting systems (e.g., SAP, Oracle, QuickBooks) for journal entries and financial reporting.
+- **NFR2.4.3** Connect with payment gateways (e.g., Stripe, Fiserv, Fiserv) and ACH networks (e.g., Nacha).
+- **NFR2.4.4** Support EDI 820 (Payment Order/Remittance Advice) and 835 (Health Care Claim Payment) for commercial clients where applicable.
+
+### **2.5 Usability**
+- **NFR2.5.1** Provide an intuitive UI for billing agents with workflow guides and contextual help.
+- **NFR2.5.2** Support accessibility standards (WCAG 2.1 AA) for all user interfaces.
+- **NFR2.5.3** Offer mobile-responsive design for policyholder portal and agent dashboards.
+
+### **2.6 Audit & Traceability**
+- **NFR2.6.1** Maintain immutable audit logs for all billing events: creation, modification, payment, cancellation, refund.
+- **NFR2.6.2** Log user ID, timestamp, IP address, and action details for compliance and forensic review.
+- **NFR2.6.3** Retain billing records for minimum 7 years (or per state regulation).
+
+---
+
+## **3. Regulatory & Legal Requirements**
+- **R3.1** Comply with all state-specific insurance billing laws (e.g., cancellation notice periods, grace periods, refund calculations).
+- **R3.2** Generate legally compliant notices for non-payment, cancellation, and reinstatement per state DOI requirements.
+- **R3.3** Support multi-state tax calculations (sales tax, premium tax, surcharges) with automatic updates for jurisdictional changes.
+- **R3.4** Ensure billing practices align with NAIC Model Regulations and Fair Billing Standards.
+
+---
+
+## **4. Future-Ready Requirements (Phase 2)**
+- **F4.1** AI-driven predictive analytics for delinquency risk scoring and proactive customer engagement.
+- **F4.2** Blockchain-based immutable billing ledger for high-value commercial policies.
+- **F4.3** Integration with IoT devices (e.g., telematics) for usage-based insurance (UBI) billing adjustments.
+- **F4.4** Chatbot-enabled billing support via SMS, email, or portal.
+
+---
+
+## **5. Assumptions & Constraints**
+- **A5.1** The system will integrate with an existing core policy system (e.g., Duck Creek, Guidewire, Vertafore).
+- **A5.2** All financial data must be reconciled daily with the general ledger.
+- **C5.1** System must not store full credit card numbers; only tokenized references allowed.
+- **C5.2** No system will be built in-house; will be implemented via vendor solution or cloud SaaS platform with configuration.
+
+---
+
+## **6. Success Metrics**
+| Metric | Target |
+|--------|--------|
+| Billing cycle closure time | ≤ 24 hours after policy effective date |
+| Payment processing accuracy | ≥ 99.95% |
+| Customer payment success rate | ≥ 95% |
+| Average days sales outstanding (DSO) | ≤ 15 days |
+| Customer service billing inquiries resolved | ≤ 2 business days |
+| Regulatory audit pass rate | 100% |
+
+---
+
+This set of requirements provides a robust foundation for designing, procuring, or developing a P&C insurance billing system that is compliant, scalable, customer-centric, and operationally efficient. It balances automation with human oversight and ensures alignment with industry best practices and regulatory expectations as of November 2025.
+
+### USER
+Create the Logical Data Model structure to meet the above requirements
+
+### ASSISTANT
+Below is a **Logical Data Model (LDM)** for a **Property & Casualty (P&C) Insurance Billing System**, designed to support all the functional, regulatory, and operational requirements outlined in the previous specification.
+
+This model is **normalized** (primarily 3NF), **entity-relationship focused**, and **independent of any specific DBMS** or implementation technology. It uses standard notation:
+- **Entities** are tables.
+- **Attributes** include data types and PK/FK markers.
+- **Cardinalities** are implied via relationships (1:1, 1:M).
+- Surrogate primary keys are used for flexibility.
+
+---
+
+# **Logical Data Model: P&C Insurance Billing System**
+
+## **1. Core Domain Entities**
+
+### **1.1 Policy**
+Represents an active or historical insurance policy.
+```plaintext
+Policy
+────────────────────────────────────────────
+policy_id               PK (UUID or BIGINT)
+policy_number           VARCHAR(30) NOT NULL, UNIQUE
+policy_status           VARCHAR(20) — e.g., 'Active', 'Cancelled', 'Expired'
+effective_date          DATE
+expiration_date         DATE
+policy_type             VARCHAR(20) — e.g., 'Auto', 'Homeowners', 'Commercial'
+insured_id              FK → Insured(insured_id)
+agent_id                FK → Agent(agent_id)
+agency_id               FK → Agency(agency_id)
+billing_method          VARCHAR(15) — 'Direct Bill', 'Agency Bill'
+billing_frequency       VARCHAR(15) — 'Monthly', 'Quarterly', etc.
+created_at              TIMESTAMP
+updated_at              TIMESTAMP
+```
+
+---
+
+### **1.2 Insured (Policyholder)**
+The individual or business holding the policy.
+```plaintext
+Insured
+────────────────────────────────────────────
+insured_id              PK
+first_name              VARCHAR(50)
+last_name               VARCHAR(50)
+business_name           VARCHAR(100) — for commercial policies
+email                   VARCHAR(100)
+phone                   VARCHAR(20)
+address_line1           VARCHAR(100)
+address_line2           VARCHAR(100)
+city                    VARCHAR(50)
+state                   CHAR(2)
+postal_code             VARCHAR(10)
+country                 VARCHAR(30)
+is_business             BOOLEAN
+created_at              TIMESTAMP
+```
+
+---
+
+### **1.3 Agent & Agency**
+```plaintext
+Agent
+────────────────────────────────────────────
+agent_id                PK
+agent_code              VARCHAR(20) UNIQUE
+first_name              VARCHAR(50)
+last_name               VARCHAR(50)
+email                   VARCHAR(100)
+phone                   VARCHAR(20)
+agency_id               FK → Agency(agency_id)
+
+Agency
+────────────────────────────────────────────
+agency_id               PK
+agency_code             VARCHAR(20) UNIQUE
+agency_name             VARCHAR(100)
+address, phone, email   ...
+commission_rate         DECIMAL(5,4) — e.g., 0.1250 = 12.5%
+billing_model           VARCHAR(15) — 'Agency Bill', 'Commission Only'
+```
+
+---
+
+## **2. Billing & Financial Entities**
+
+### **2.1 Billing Schedule**
+Defines when invoices are due (derived from policy terms).
+```plaintext
+BillingSchedule
+────────────────────────────────────────────
+schedule_id             PK
+policy_id               FK → Policy(policy_id)
+billing_frequency       VARCHAR(15)
+installment_count       INT
+first_due_date          DATE
+is_active               BOOLEAN
+```
+
+---
+
+### **2.2 Invoice**
+Represents a bill issued to the customer.
+```plaintext
+Invoice
+────────────────────────────────────────────
+invoice_id              PK
+invoice_number          VARCHAR(30) UNIQUE
+policy_id               FK → Policy(policy_id)
+schedule_id             FK → BillingSchedule(schedule_id)
+invoice_date            DATE
+due_date                DATE
+status                  VARCHAR(20) — 'Issued', 'Paid', 'Overdue', 'Cancelled'
+total_premium           DECIMAL(12,2)
+total_taxes             DECIMAL(12,2)
+total_fees              DECIMAL(12,2)
+total_amount_due        DECIMAL(12,2)
+currency_code           CHAR(3) — e.g., 'USD'
+issued_via              VARCHAR(10) — 'Email', 'Mail', 'Portal'
+created_at              TIMESTAMP
+```
+
+---
+
+### **2.3 InvoiceLineItem**
+Breaks down invoice components.
+```plaintext
+InvoiceLineItem
+────────────────────────────────────────────
+line_item_id            PK
+invoice_id              FK → Invoice(invoice_id)
+coverage_type           VARCHAR(30) — e.g., 'Collision', 'Dwelling'
+base_premium            DECIMAL(10,2)
+discount_amount         DECIMAL(10,2)
+surcharge_amount        DECIMAL(10,2)
+tax_amount              DECIMAL(10,2)
+description             VARCHAR(255)
+```
+
+---
+
+### **2.4 Payment**
+Records a payment received.
+```plaintext
+Payment
+────────────────────────────────────────────
+payment_id              PK
+payment_number          VARCHAR(50) UNIQUE
+invoice_id              FK → Invoice(invoice_id) — nullable for overpayments
+policy_id               FK → Policy(policy_id)
+payment_method          VARCHAR(20) — 'ACH', 'CreditCard', 'Check', 'Cash'
+payment_gateway_ref     VARCHAR(100) — e.g., Stripe charge ID
+amount                  DECIMAL(12,2)
+payment_date            DATE
+status                  VARCHAR(15) — 'Processed', 'Failed', 'Pending', 'Refunded'
+processor_fee           DECIMAL(8,2)
+created_at              TIMESTAMP
+```
+
+---
+
+### **2.5 PaymentAllocation**
+Links payments to one or more invoices (supports partial/over payments).
+```plaintext
+PaymentAllocation
+────────────────────────────────────────────
+allocation_id           PK
+payment_id              FK → Payment(payment_id)
+invoice_id              FK → Invoice(invoice_id)
+allocated_amount        DECIMAL(12,2)
+created_at              TIMESTAMP
+```
+
+---
+
+### **2.6 Adjustment**
+Records manual or system-driven adjustments (credits, write-offs, corrections).
+```plaintext
+Adjustment
+────────────────────────────────────────────
+adjustment_id           PK
+policy_id               FK → Policy(policy_id)
+invoice_id              FK → Invoice(invoice_id) — nullable
+adjustment_type         VARCHAR(20) — 'Credit', 'WriteOff', 'Correction'
+reason_code             VARCHAR(20)
+amount                  DECIMAL(12,2)
+description             TEXT
+created_by              VARCHAR(50) — user ID
+created_at              TIMESTAMP
+is_applied              BOOLEAN
+```
+
+---
+
+### **2.7 Refund**
+```plaintext
+Refund
+────────────────────────────────────────────
+refund_id               PK
+original_payment_id     FK → Payment(payment_id)
+policy_id               FK → Policy(policy_id)
+refund_amount           DECIMAL(12,2)
+refund_method           VARCHAR(20) — 'Original', 'Check', 'ACH'
+status                  VARCHAR(15) — 'Requested', 'Processed', 'Failed'
+refund_date             DATE
+reason                  VARCHAR(100)
+created_at              TIMESTAMP
+```
+
+---
+
+## **3. Collections & Delinquency**
+
+### **3.1 DelinquencyTracking**
+Tracks overdue status and grace periods.
+```plaintext
+DelinquencyTracking
+────────────────────────────────────────────
+tracking_id             PK
+policy_id               FK → Policy(policy_id)
+invoice_id              FK → Invoice(invoice_id)
+days_overdue            INT
+grace_period_end        DATE
+last_dunning_level      INT — 0=none, 1=email, 2=sms, 3=call
+last_dunning_date       DATE
+status                  VARCHAR(20) — 'In Grace', 'Past Grace', 'Cancelled'
+updated_at              TIMESTAMP
+```
+
+---
+
+### **3.2 DunningEvent**
+Log of collection outreach.
+```plaintext
+DunningEvent
+────────────────────────────────────────────
+event_id                PK
+tracking_id             FK → DelinquencyTracking(tracking_id)
+event_type              VARCHAR(20) — 'Email', 'SMS', 'Call', 'Letter'
+template_used           VARCHAR(50)
+sent_at                 TIMESTAMP
+status                  VARCHAR(15) — 'Sent', 'Failed', 'Acknowledged'
+notes                   TEXT
+```
+
+---
+
+## **4. Commission & Agency Billing**
+
+### **4.1 CommissionStatement**
+```plaintext
+CommissionStatement
+────────────────────────────────────────────
+statement_id            PK
+agent_id                FK → Agent(agent_id)
+agency_id               FK → Agency(agency_id)
+statement_period_start  DATE
+statement_period_end    DATE
+total_premium           DECIMAL(14,2)
+commission_rate         DECIMAL(5,4)
+commission_amount       DECIMAL(12,2)
+status                  VARCHAR(15) — 'Pending', 'Paid', 'Disputed'
+generated_at            TIMESTAMP
+```
+
+### **4.2 CommissionDetail**
+```plaintext
+CommissionDetail
+────────────────────────────────────────────
+detail_id               PK
+statement_id            FK → CommissionStatement(statement_id)
+policy_id               FK → Policy(policy_id)
+premium_amount          DECIMAL(12,2)
+commission_amount       DECIMAL(12,2)
+```
+
+---
+
+## **5. Regulatory & Tax**
+
+### **5.1 TaxJurisdiction**
+```plaintext
+TaxJurisdiction
+────────────────────────────────────────────
+jurisdiction_id         PK
+state                   CHAR(2)
+county                  VARCHAR(50)
+city                    VARCHAR(50)
+tax_code                VARCHAR(20)
+premium_tax_rate        DECIMAL(6,5)
+sales_tax_rate          DECIMAL(6,5)
+effective_date          DATE
+expiry_date             DATE — for historical rate tracking
+```
+
+### **5.2 InvoiceTax**
+```plaintext
+InvoiceTax
+────────────────────────────────────────────
+tax_id                  PK
+invoice_id              FK → Invoice(invoice_id)
+jurisdiction_id         FK → TaxJurisdiction(jurisdiction_id)
+tax_type                VARCHAR(20) — 'PremiumTax', 'SalesTax', 'FireDistrictFee'
+tax_rate                DECIMAL(6,5)
+taxable_amount          DECIMAL(12,2)
+tax_amount              DECIMAL(12,2)
+```
+
+---
+
+## **6. User & Audit**
+
+### **6.1 User**
+```plaintext
+User
+────────────────────────────────────────────
+user_id                 PK
+username                VARCHAR(50) UNIQUE
+full_name               VARCHAR(100)
+role                    VARCHAR(30) — 'BillingAgent', 'CSR', 'Admin'
+email                   VARCHAR(100)
+is_active               BOOLEAN
+```
+
+### **6.2 AuditLog**
+```plaintext
+AuditLog
+────────────────────────────────────────────
+log_id                  PK
+user_id                 FK → User(user_id) — nullable for system events
+entity_type             VARCHAR(30) — 'Invoice', 'Payment', 'Policy'
+entity_id               VARCHAR(50) — e.g., invoice_id as string
+action                  VARCHAR(20) — 'CREATE', 'UPDATE', 'DELETE', 'APPLY_REFUND'
+old_values              JSON
+new_values              JSON
+timestamp               TIMESTAMP
+ip_address              VARCHAR(45)
+```
+
+---
+
+## **7. Portal & Communication**
+
+### **7.1 NotificationPreference**
+```plaintext
+NotificationPreference
+────────────────────────────────────────────
+insured_id              FK → Insured(insured_id) — PK
+invoice_delivery        VARCHAR(10) — 'Email', 'Mail', 'Portal'
+payment_reminders       BOOLEAN
+dunning_sms_opt_in      BOOLEAN
+```
+
+---
+
+# **Key Relationships Summary**
+
+| From Entity             | To Entity              | Cardinality | Notes |
+|------------------------|------------------------|-------------|-------|
+| Policy                 | Insured                | M:1         | One insured per policy |
+| Policy                 | Agent / Agency         | M:1         |       |
+| Policy                 | BillingSchedule        | 1:M         | One policy → many installments |
+| BillingSchedule        | Invoice                | 1:M         | Each installment → one invoice |
+| Invoice                | InvoiceLineItem        | 1:M         |       |
+| Invoice                | PaymentAllocation      | 1:M         | One invoice → many payments |
+| Payment                | PaymentAllocation      | 1:M         | One payment → multiple invoices |
+| Invoice                → DelinquencyTracking   | 1:1 or 1:0  | Only if overdue |
+| Policy                 → CommissionStatement   | 1:M         |       |
+| Invoice                → InvoiceTax           | 1:M         | Multiple tax lines per invoice |
+
+---
+
+# **Normalization & Design Notes**
+
+- **No denormalization** in LDM; optimization (e.g., materialized views for aging reports) is a physical design concern.
+- **Temporal data**: Tax rates, policy status changes, and billing terms are tracked with effective/expiry dates where needed.
+- **Flexibility**: JSON/TEXT fields used only for audit logs or extensible attributes; core billing logic remains structured.
+- **Compliance**: All monetary values use `DECIMAL` to avoid floating-point errors.
+- **Scalability**: Surrogate keys allow for distributed ID generation (e.g., UUIDs) if needed.
+
+---
+
+This Logical Data Model fully supports the billing lifecycle—from premium calculation and invoicing to payment, collections, refunds, commissions, and regulatory reporting—while ensuring data integrity, auditability, and compliance with P&C insurance business rules.
+
+### USER
+Create a design for implementing this system with Rust as the backend and React based front end .
+
+### ASSISTANT
+# **P&C Insurance Billing System - Rust Backend + React Frontend Design**
+
+This design leverages Rust for its **performance**, **memory safety**, and **concurrency** in the backend, and React for its **component-based architecture** and **rich ecosystem** in the frontend. The system will be built as a **microservices architecture** with a **REST API** and **GraphQL** for flexibility.
+
+---
+
+## **1. System Architecture Overview**
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                        Frontend Layer                              │
+├─────────────────────────────────────────────────────────────────────┤
+│ React SPA (Billing Portal) ──────────────► API Gateway (Traefik)    │
+│ React Admin Dashboard ────────────────────►                          │
+│ React Agent Portal ───────────────────────►                          │
+└─────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                        Backend Services                            │
+├─────────────────────────────────────────────────────────────────────┤
+│  Billing Service (Rust) ────► PostgreSQL ────► Redis (Cache)       │
+│  Payment Service (Rust) ────► Stripe/ACH Gateway                    │
+│  Policy Service (Rust) ────► Kafka ────► Event Store               │
+│  Notification Service (Rust) ────► SES/SMS Gateway                  │
+│  Reporting Service (Rust) ────► ClickHouse ────► Grafana           │
+└─────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                        Infrastructure                              │
+├─────────────────────────────────────────────────────────────────────┤
+│ Kubernetes (K8s) ────► Docker ────► PostgreSQL ────► Redis         │
+│ Traefik (Ingress) ────► Cert-Manager ────► Vault (Secrets)         │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## **2. Backend (Rust) Design**
+
+### **2.1 Tech Stack**
+- **Framework:** `Axum` (async web framework) or `Actix-web`
+- **Database ORM:** `SeaORM` (async, type-safe)
+- **Database:** `PostgreSQL` (primary), `Redis` (caching)
+- **Message Queue:** `Kafka` or `RabbitMQ` (for events)
+- **Event Store:** `EventStoreDB` or `Kafka Streams`
+- **Authentication:** `JWT` with `jsonwebtoken` crate
+- **Logging:** `tracing` crate
+- **Testing:** `tokio::test`, `sqlx-test`
+
+### **2.2 Service Structure (Microservices)**
+
+#### **2.2.1 Billing Service**
+```rust
+// crates: axum, sea-orm, tokio, serde, uuid, chrono, bigdecimal
+use axum::{Router, routing::get, extract::Path, Json};
+use sea_orm::{DatabaseConnection, EntityTrait};
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone)]
+pub struct AppState {
+    db: DatabaseConnection,
+    redis_client: redis::Client,
+}
+
+// Entities (from SeaORM)
+mod entity {
+    pub mod invoice;
+    pub mod payment;
+    pub mod policy;
+    pub mod adjustment;
+}
+
+// Handlers
+async fn get_invoice(
+    Path(invoice_id): Path<String>,
+    state: axum::extract::State<AppState>,
+) -> Result<Json<Invoice>, AppError> {
+    // Fetch from DB, cache in Redis
+    todo!()
+}
+
+async fn create_invoice(
+    Json(payload): Json<CreateInvoiceRequest>,
+    state: axum::extract::State<AppState>,
+) -> Result<Json<Invoice>, AppError> {
+    // Business logic: calculate premium, apply discounts, generate invoice
+    // Publish event to Kafka
+    todo!()
+}
+
+// Main app setup
+pub fn app(state: AppState) -> Router {
+    Router::new()
+        .route("/invoices/:id", get(get_invoice))
+        .route("/invoices", post(create_invoice))
+        .with_state(state)
+}
+```
+
+#### **2.2.2 Payment Service**
+```rust
+// Handles payment processing, refunds, allocation
+use axum::extract::State;
+use stripe::{Client, PaymentIntent};
+
+pub struct PaymentService {
+    stripe_client: Client,
+    billing_client: BillingServiceClient, // gRPC or HTTP
+}
+
+impl PaymentService {
+    async fn process_payment(&self, payment_data: PaymentRequest) -> Result<Payment, PaymentError> {
+        // Call Stripe API
+        // Update billing system via gRPC
+        // Publish payment event
+        todo!()
+    }
+}
+```
+
+#### **2.2.3 Policy Service**
+```rust
+// Integrates with core policy system
+use axum::extract::State;
+
+pub struct PolicyService {
+    policy_api_client: PolicyApiClient, // External system
+}
+
+async fn get_policy_for_billing(
+    Path(policy_id): Path<String>,
+    State(state): State<AppState>,
+) -> Result<Json<PolicyForBilling>, AppError> {
+    // Fetch policy data, calculate premium, return for billing
+    todo!()
+}
+```
+
+### **2.3 Database Schema (SeaORM Migrations)**
+```sql
+-- Using SQLX for migrations
+-- 001_create_invoices.sql
+CREATE TABLE invoices (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    policy_id UUID NOT NULL,
+    invoice_number VARCHAR(30) UNIQUE NOT NULL,
+    total_amount DECIMAL(12,2),
+    status VARCHAR(20) DEFAULT 'issued',
+    due_date DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW(),
+    FOREIGN KEY (policy_id) REFERENCES policies(id)
+);
+```
+
+### **2.4 Event-Driven Architecture**
+```rust
+// Using Kafka for events
+use rdkafka::{ClientConfig, producer::FutureProducer};
+
+pub struct EventPublisher {
+    producer: FutureProducer,
+}
+
+impl EventPublisher {
+    async fn publish_invoice_created(&self, invoice: Invoice) -> Result<(), KafkaError> {
+        // Serialize and send to Kafka topic
+        todo!()
+    }
+}
+```
+
+### **2.5 Security & Authentication**
+```rust
+use axum::{
+    middleware::{from_fn},
+    extract::Request,
+    http::StatusCode,
+};
+use jsonwebtoken::{decode, Validation};
+
+async fn auth_middleware(
+    request: Request,
+    next: Next,
+) -> Result<Response, StatusCode> {
+    // Extract JWT, validate, attach user context
+    todo!()
+}
+```
+
+---
+
+## **3. Frontend (React) Design**
+
+### **3.1 Tech Stack**
+- **Framework:** `React 18` + `TypeScript`
+- **State Management:** `Zustand` or `Redux Toolkit`
+- **UI Components:** `Mantine UI` or `Chakra UI`
+- **API Client:** `React Query` (TanStack Query) + `Axios`
+- **Forms:** `React Hook Form` + `Yup` for validation
+- **Build Tool:** `Vite` (fast bundling)
+- **Authentication:** `Auth0` or custom JWT handling
+
+### **3.2 Project Structure**
+```
+frontend/
+├── src/
+│   ├── components/           # Reusable UI components
+│   │   ├── InvoiceCard.tsx
+│   │   ├── PaymentForm.tsx
+│   │   └── ...
+│   ├── pages/               # Route components
+│   │   ├── Dashboard.tsx
+│   │   ├── Invoices.tsx
+│   │   ├── Payments.tsx
+│   │   └── ...
+│   ├── hooks/               # Custom hooks (useInvoice, usePayment)
+│   ├── services/            # API calls (axios, react-query)
+│   │   ├── invoiceService.ts
+│   │   ├── paymentService.ts
+│   │   └── ...
+│   ├── store/               # Zustand stores
+│   ├── types/               # TypeScript interfaces
+│   ├── utils/               # Helpers (formatCurrency, formatDate)
+│   └── App.tsx
+├── public/
+├── package.json
+└── vite.config.ts
+```
+
+### **3.3 Example React Component (Invoice List)**
+```tsx
+// pages/Invoices.tsx
+import { useQuery } from '@tanstack/react-query';
+import { invoiceService } from '../services/invoiceService';
+import { InvoiceCard } from '../components/InvoiceCard';
+
+interface Invoice {
+  id: string;
+  invoiceNumber: string;
+  amount: number;
+  dueDate: string;
+  status: 'paid' | 'overdue' | 'pending';
+}
+
+const InvoicesPage = () => {
+  const { data: invoices, isLoading, error } = useQuery({
+    queryKey: ['invoices'],
+    queryFn: invoiceService.getInvoices,
+  });
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error loading invoices</div>;
+
+  return (
+    <div>
+      <h1>Outstanding Invoices</h1>
+      {invoices?.map((invoice) => (
+        <InvoiceCard key={invoice.id} invoice={invoice} />
+      ))}
+    </div>
+  );
+};
+
+export default InvoicesPage;
+```
+
+### **3.4 Example React Hook (usePayment)**
+```ts
+// hooks/usePayment.ts
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { paymentService } from '../services/paymentService';
+
+export const usePayment = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (paymentData: PaymentRequest) => 
+      paymentService.processPayment(paymentData),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['invoices'] });
+    },
+  });
+};
+```
+
+### **3.5 Authentication Context**
+```tsx
+// context/AuthContext.tsx
+import { createContext, useContext, useState, useEffect } from 'react';
+import { jwtDecode } from 'jwt-decode';
+
+interface AuthContextType {
+  user: User | null;
+  login: (token: string) => void;
+  logout: () => void;
+  isAuthenticated: boolean;
+}
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) throw new Error('useAuth must be used within AuthProvider');
+  return context;
+};
+```
+
+### **3.6 API Service Layer**
+```ts
+// services/invoiceService.ts
+import axios from 'axios';
+
+const API_BASE = '/api/v1';
+
+export const invoiceService = {
+  getInvoices: async (): Promise<Invoice[]> => {
+    const response = await axios.get(`${API_BASE}/invoices`);
+    return response.data;
+  },
+
+  createInvoice: async (data: CreateInvoiceRequest) => {
+    const response = await axios.post(`${API_BASE}/invoices`, data);
+    return response.data;
+  },
+};
+```
+
+---
+
+## **4. Deployment & CI/CD**
+
+### **4.1 Dockerfiles**
+
+#### **Backend (Rust)**
+```dockerfile
+# Dockerfile.backend
+FROM rust:1.78 as builder
+WORKDIR /app
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+RUN cargo build --release
+
+FROM debian:bullseye-slim
+RUN apt-get update && apt-get install -y libssl-dev ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /app/target/release/billing-service /usr/local/bin/
+EXPOSE 8000
+CMD ["billing-service"]
+```
+
+#### **Frontend (React)**
+```dockerfile
+# Dockerfile.frontend
+FROM node:20 as build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/nginx.conf
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+### **4.2 Kubernetes Manifests**
+```yaml
+# k8s/billing-service.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-service
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: billing-service
+  template:
+    metadata:
+      labels:
+        app: billing-service
+    spec:
+      containers:
+      - name: billing
+        image: billing-service:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: url
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: billing-service
+spec:
+  selector:
+    app: billing-service
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: LoadBalancer
+```
+
+### **4.3 CI/CD Pipeline (GitHub Actions)**
+```yaml
+# .github/workflows/ci-cd.yml
+name: CI/CD Pipeline
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --verbose
+
+  test-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm run test
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [test-backend, test-frontend]
+    steps:
+      - name: Deploy to K8s
+        run: kubectl apply -f k8s/
+```
+
+---
+
+## **5. Security Considerations**
+
+- **Backend:**
+  - Use `sqlx` with prepared statements to prevent SQL injection.
+  - Validate and sanitize all inputs using `validator` crate.
+  - Implement rate limiting with `tower` middleware.
+  - Use `secrets` via `vault` for API keys and DB passwords.
+
+- **Frontend:**
+  - Sanitize all user inputs before rendering.
+  - Use HTTPS and secure cookies for JWTs.
+  - Implement CSRF protection.
+  - Use Content Security Policy (CSP) headers.
+
+---
+
+## **6. Monitoring & Observability**
+
+- **Backend:** Use `tracing` crate with OpenTelemetry for distributed tracing.
+- **Frontend:** Use `Sentry` for error tracking, `React Query` devtools for debugging.
+- **Infrastructure:** `Prometheus` + `Grafana` for metrics, `Loki` for logs.
+
+---
+
+This design provides a **robust**, **scalable**, and **secure** architecture for a P&C insurance billing system using Rust and React, with clear separation of concerns, modern best practices, and deployment-ready infrastructure.

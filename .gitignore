@@ -1,0 +1,16 @@
+# General
+.DS_Store
+.env
+*.log
+
+# Rust
+/backend/target/
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# Node
+node_modules/
+/frontend/dist/
+/frontend/coverage/
+.vite/
